@@ -1,0 +1,56 @@
+# Publishes the pages to GitHub Pages with the support email and developer
+# name filled in. It refuses to publish while either is missing, so the
+# placeholders never go live.
+#
+# Set them in Settings › Secrets and variables › Actions › Variables:
+#   SUPPORT_EMAIL   e.g. support@example.com
+#   DEVELOPER_NAME  e.g. Jane Doe
+name: Publish pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fill in contact details
+        env:
+          SUPPORT_EMAIL: ${{ vars.SUPPORT_EMAIL }}
+          DEVELOPER_NAME: ${{ vars.DEVELOPER_NAME }}
+        run: |
+          if [ -z "$SUPPORT_EMAIL" ] || [ -z "$DEVELOPER_NAME" ]; then
+            echo "::error::Set the SUPPORT_EMAIL and DEVELOPER_NAME repository variables first."
+            exit 1
+          fi
+          mkdir -p _site
+          cp *.html .nojekyll _site/
+          python3 - <<'PY'
+          import os, pathlib, re, sys
+          email, name = os.environ["SUPPORT_EMAIL"], os.environ["DEVELOPER_NAME"]
+          bad = []
+          for f in pathlib.Path("_site").glob("*.html"):
+              s = f.read_text().replace("[SUPPORT_EMAIL]", email).replace("[DEVELOPER_NAME]", name)
+              if re.search(r"\[[A-Z_]{3,}\]", s):
+                  bad.append(f.name)
+              f.write_text(s)
+          if bad:
+              sys.exit("Placeholders left in: " + ", ".join(bad))
+          PY
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
