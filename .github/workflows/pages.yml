@@ -1,10 +1,9 @@
-# Publishes the pages to GitHub Pages with the support email and developer
-# name filled in. It refuses to publish while either is missing, so the
-# placeholders never go live.
+# Publishes the pages to GitHub Pages, filling in any [PLACEHOLDER] from
+# repository variables. It refuses to publish while any placeholder is left,
+# so none ever goes live.
 #
-# Set them in Settings › Secrets and variables › Actions › Variables:
-#   SUPPORT_EMAIL   e.g. support@example.com
-#   DEVELOPER_NAME  e.g. Jane Doe
+# Settings › Secrets and variables › Actions › Variables:
+#   DEVELOPER_NAME  e.g. Jane Doe  (the support email is already in the pages)
 name: Publish pages
 on:
   push:
@@ -30,23 +29,22 @@ jobs:
           SUPPORT_EMAIL: ${{ vars.SUPPORT_EMAIL }}
           DEVELOPER_NAME: ${{ vars.DEVELOPER_NAME }}
         run: |
-          if [ -z "$SUPPORT_EMAIL" ] || [ -z "$DEVELOPER_NAME" ]; then
-            echo "::error::Set the SUPPORT_EMAIL and DEVELOPER_NAME repository variables first."
-            exit 1
-          fi
           mkdir -p _site
           cp *.html .nojekyll _site/
           python3 - <<'PY'
           import os, pathlib, re, sys
-          email, name = os.environ["SUPPORT_EMAIL"], os.environ["DEVELOPER_NAME"]
+          email, name = os.environ.get("SUPPORT_EMAIL", ""), os.environ.get("DEVELOPER_NAME", "")
           bad = []
           for f in pathlib.Path("_site").glob("*.html"):
-              s = f.read_text().replace("[SUPPORT_EMAIL]", email).replace("[DEVELOPER_NAME]", name)
+              s = f.read_text()
+              if email: s = s.replace("[SUPPORT_EMAIL]", email)
+              if name: s = s.replace("[DEVELOPER_NAME]", name)
               if re.search(r"\[[A-Z_]{3,}\]", s):
                   bad.append(f.name)
               f.write_text(s)
           if bad:
-              sys.exit("Placeholders left in: " + ", ".join(bad))
+              print("::error::Set the DEVELOPER_NAME repository variable first (placeholders left in: " + ", ".join(bad) + ")")
+              sys.exit(1)
           PY
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
