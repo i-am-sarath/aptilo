@@ -1,0 +1,58 @@
+{
+  "version": 2,
+  "min_build": 0,
+  "announcement": {
+    "id": "topic-tracks",
+    "emoji": "🧭",
+    "title": "Every topic has its own map",
+    "body": "Pick any topic in the Topics tab, and try the weekly mock test in Practice."
+  },
+  "mock": {
+    "questions": 20,
+    "minutes": 20
+  },
+  "flags": {
+    "weekly_mock": true,
+    "one_level_per_day": false,
+    "blitz": true,
+    "topic_tests": true,
+    "trick_drills": true
+  },
+  "mental_presets": [
+    {
+      "title": "Abacus flash",
+      "subtitle": "5 one-digit numbers · 6 s",
+      "op": "sub",
+      "digits": 1,
+      "terms": 5,
+      "seconds": 6,
+      "mode": "selfCheck"
+    },
+    {
+      "title": "Quick adds",
+      "subtitle": "2-digit + 2-digit · 5 s",
+      "op": "add",
+      "digits": 2,
+      "terms": 2,
+      "seconds": 5,
+      "mode": "choices"
+    },
+    {
+      "title": "Times tables",
+      "subtitle": "2-digit × 1-digit · 8 s",
+      "op": "mul",
+      "digits": 2,
+      "seconds": 8,
+      "mode": "choices"
+    }
+  ],
+  "ads": {
+    "breaks_enabled": true,
+    "grace_sessions": 5,
+    "grace_days": 2,
+    "sessions_between": 3,
+    "minutes_between": 5,
+    "max_per_day": 3,
+    "rewarded_double_xp": true
+  }
+}
