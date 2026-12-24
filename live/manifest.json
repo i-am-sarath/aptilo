@@ -1,6 +1,6 @@
 {
-  "content_version": 3,
-  "format": 1,
+  "content_version": 4,
+  "format": 2,
   "min_build": 0,
-  "pack": "pack-3.json"
+  "pack": "pack-4.json"
 }
