@@ -31,6 +31,7 @@ jobs:
         run: |
           mkdir -p _site
           cp *.html .nojekyll _site/
+          if [ -d live ]; then cp -r live _site/; fi
           python3 - <<'PY'
           import os, pathlib, re, sys
           email, name = os.environ.get("SUPPORT_EMAIL", ""), os.environ.get("DEVELOPER_NAME", "")
