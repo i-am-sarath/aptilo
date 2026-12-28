@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Practise with me on Aptilo</title>
+<meta property="og:title" content="Practise with me on Aptilo">
+<meta property="og:description" content="Add me as a friend, keep a shared streak and beat me at the same 10 questions.">
+<style>
+  :root { --ink:#16151C; --muted:#6B6A73; --brand:#4F46E5; --soft:#F5F4F1; }
+  body { font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         color: var(--ink); margin: 0; background: #fff; }
+  main { max-width: 440px; margin: 0 auto; padding: 48px 20px 80px; }
+  h1 { font-size: 30px; line-height: 1.2; margin: 0 0 8px; }
+  h2 { font-size: 18px; margin: 32px 0 4px; }
+  .muted { color: var(--muted); }
+  .code { background: var(--soft); border-radius: 20px; padding: 18px 20px; margin: 20px 0;
+          font: 700 28px/1.2 ui-monospace, Menlo, Consolas, monospace; text-align: center; }
+  a.button { display: block; background: var(--brand); color: #fff; text-align: center;
+             text-decoration: none; font-weight: 700; border-radius: 18px; padding: 15px; }
+  a { color: var(--brand); }
+</style>
+</head>
+<body><main>
+<h1>Practise with me on Aptilo</h1>
+<p class="muted">Daily aptitude practice. Add me as a friend, keep a shared streak, and try to beat me at the same 10 questions.</p>
+<div id="invite" hidden>
+<div class="code" id="code"></div>
+<a class="button" id="open" href="#">Open in Aptilo</a>
+</div>
+<p id="no-code">This link has no friend code. Ask your friend to share it again.</p>
+<h2>Don't have the app yet?</h2>
+<p>Android: <a href="https://play.google.com/store/apps/details?id=com.aptilo.app">get Aptilo on Google Play</a>.<br>
+iPhone: search for Aptilo in the App Store.</p>
+<p class="muted">Then come back to this link, or type the code under League, Friends, Enter a friend's code.</p>
+<script>
+  // The code is after the #, so it never reaches the web server.
+  function show() {
+    var code = location.hash.slice(1).toUpperCase();
+    var ok = /^[2-9A-HJKMNP-Z]{8}$/.test(code);
+    document.getElementById("invite").hidden = !ok;
+    document.getElementById("no-code").hidden = ok;
+    if (!ok) return;
+    document.getElementById("code").textContent = code.slice(0, 4) + "-" + code.slice(4);
+    document.getElementById("open").href = "aptilo://add/" + code;
+  }
+  addEventListener("hashchange", show);
+  show();
+</script>
+</main></body></html>

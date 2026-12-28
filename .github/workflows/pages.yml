@@ -31,6 +31,7 @@ jobs:
         run: |
           mkdir -p _site
           cp *.html .nojekyll _site/
+          cp -r add _site/  # friend invite page
           if [ -d live ]; then cp -r live _site/; fi
           python3 - <<'PY'
           import os, pathlib, re, sys
